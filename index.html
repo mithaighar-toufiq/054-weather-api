@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>#054 Weather API — Intermediate</title>
+<link rel="stylesheet" href="style.css"></head><body>
+<header>
+<svg width="46" height="46" viewBox="0 0 48 48" aria-hidden="true"><path d="M14 36a9 9 0 1 1 2.5-17.7A11 11 0 0 1 38 22a8 8 0 0 1-3 14Z" fill="none" stroke="#38bdf8" stroke-width="3"/><path d="M20 30l-4 8h6l-3 7 9-10h-6l4-5Z" fill="#facc15"/></svg>
+<div><h1><span class="num">#054</span> Weather API</h1><small>Developer console for a mock REST API — try every endpoint</small></div>
+<span class="badge">Intermediate</span></header>
+<div class="sim">MOCK API — all responses are simulated in your browser with seeded sample data. No server is contacted and no real weather is returned. Base URL shown as <code>mock://weather/v1</code>.</div>
+<div id="msg" role="alert"></div>
+<main>
+<aside class="panel"><h2>Endpoints</h2><div id="epList"></div>
+<h2 style="margin-top:18px">Authentication</h2>
+<label for="apiKey">X-API-Key header</label>
+<input id="apiKey" value="demo-key-123" autocomplete="off">
+<small style="color:#64748b">Demo key is <code>demo-key-123</code>. Clear it or type a wrong key to see a 401 response. This key is fake and never sent anywhere.</small>
+<h2 style="margin-top:18px">Request history</h2>
+<div class="empty" id="histEmpty" style="padding:14px">No requests yet.</div>
+<table id="histTable" hidden><thead><tr><th>Request</th><th>Status</th><th>ms</th></tr></thead><tbody id="histBody"></tbody></table>
+<button class="ghost" id="clearHist">Clear history</button>
+</aside>
+<section>
+<div class="panel"><h2>Request builder</h2>
+<div class="reqline">
+<select id="method"><option>GET</option><option>POST</option><option>DELETE</option></select>
+<input id="path" value="/v1/current?city=Tadipatri" spellcheck="false">
+</div>
+<label for="body">Request body (JSON, for POST)</label>
+<textarea id="body" rows="3" placeholder='{"city":"Tadipatri","email":"you@example.com"}'></textarea>
+<button id="sendBtn">Send request</button>
+<button class="ghost" id="curlBtn">Copy as cURL</button>
+<p class="meta" id="docLine"></p>
+</div>
+<div class="panel" style="margin-top:16px"><h2>Response</h2>
+<div class="empty" id="respEmpty">No response yet — build a request above and press Send.</div>
+<div id="respBox" hidden>
+<span class="status s2" id="statusPill">200 OK</span>
+<span class="meta" id="respMeta"></span>
+<pre id="respBody"></pre>
+<button class="ghost" id="copyResp">Copy JSON</button>
+</div>
+</div>
+<div class="panel" style="margin-top:16px"><h2>Status codes in this mock</h2>
+<table><tr><th>200</th><td>OK — data returned</td></tr>
+<tr><th>201</th><td>Created — subscription stored (in this browser)</td></tr>
+<tr><th>400</th><td>Bad request — missing/invalid parameter or malformed JSON body</td></tr>
+<tr><th>401</th><td>Unauthorized — missing or wrong X-API-Key</td></tr>
+<tr><th>404</th><td>Not found — unknown city, endpoint, or subscription id</td></tr>
+<tr><th>405</th><td>Method not allowed on that path</td></tr></table>
+</div>
+</section>
+</main>
+<footer>Built by MITHAIGHAR TOUFIQ</footer>
+<script src="script.js"></script></body></html>
